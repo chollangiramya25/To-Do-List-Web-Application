@@ -1,0 +1,284 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #667eea;
+}
+
+button {
+    padding: 12px 18px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #5265c9;
+}
+
+.task-summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.summary-card {
+    flex: 1;
+    background: #f1f1f1;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.summary-card h3 {
+    font-size: 16px;
+    color: #333;
+}
+
+.summary-card p {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.filter-buttons button {
+    background: #764ba2;
+}
+
+.filter-buttons button:hover {
+    background: #59377d;
+}
+
+/* Main Task and Calendar Layout */
+
+.main-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 25px;
+    align-items: start;
+    margin-top: 25px;
+}
+
+.task-section {
+    background: #f8f7ff;
+    padding: 20px;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+#taskList {
+    list-style: none;
+    margin-top: 0;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-content: space-between;
+    padding: 12px;
+    margin-top: 10px;
+    background: #f3f3f3;
+    border-radius: 8px;
+}
+
+.task-item span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.complete-btn {
+    background: #28a745;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.edit-btn {
+    background: #f0ad4e;
+}
+
+.edit-btn:hover {
+    background: #d9942b;
+}
+
+.overdue {
+    color: red !important;
+    font-weight: bold !important;
+    background-color: #ffe0e0;
+}
+
+/* Monthly Calendar */
+
+.calendar-container {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 0;
+    margin-top: 0;
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 8px;
+}
+
+.calendar-header h2 {
+    color: #6c3bb8;
+    font-size: 22px;
+    text-align: center;
+}
+
+.calendar-header button {
+    background: #6c3bb8;
+    padding: 10px 12px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-day {
+    background: #f3f0fa;
+    min-height: 65px;
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.calendar-day.today {
+    background: #e1d4ff;
+    border: 2px solid #6c3bb8;
+    font-weight: bold;
+}
+
+.calendar-day.has-task {
+    background: #e1f5e8;
+}
+
+.calendar-day.empty {
+    background: transparent;
+}
+
+.calendar-weekday {
+    font-weight: bold;
+    color: #6c3bb8;
+    padding: 10px 2px;
+    text-align: center;
+}
+
+.calendar-task-count {
+    display: block;
+    font-size: 11px;
+    color: #287a42;
+    margin-top: 5px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 20px;
+    }
+
+    .main-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .task-summary {
+        gap: 8px;
+    }
+
+    .summary-card {
+        padding: 10px;
+    }
+
+    .calendar-container {
+        padding: 12px;
+    }
+
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 50px;
+        padding: 5px 2px;
+        font-size: 13px;
+    }
+
+    .calendar-weekday {
+        font-size: 12px;
+    }
+}
